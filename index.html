@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Hit Bot</title>
+    <meta property="og:title" content="Big Hit Bot">
+    <meta property="og:description" content="Advanced Discord bot for monitoring and forwarding Big Hit notifications">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://cdn3.emoji.gg/emojis/802636-purplebats.gif">
+    <meta property="theme-color" content="#8B5CF6">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: #0f0f0f;
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 3rem 0;
+        }
+        
+        .main-image {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #8B5CF6;
+        }
+        
+        .title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+            color: white;
+            padding: 1rem 2.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        
+        .feature-card {
+            background: #1a1a1a;
+            border: 1px solid #2d2d2d;
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            border-color: #8B5CF6;
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #8B5CF6;
+        }
+        
+        .setup-steps {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+        
+        .setup-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #8B5CF6;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: #252525;
+            border-radius: 8px;
+            border-left: 4px solid #8B5CF6;
+        }
+        
+        .step-number {
+            background: #8B5CF6;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid #2d2d2d;
+            margin-top: 3rem;
+            color: #64748b;
+        }
+        
+        @media (max-width: 768px) {
+            .title { font-size: 2.5rem; }
+            .container { padding: 1rem; }
+            .features { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="main-image">
+                <img src="https://cdn3.emoji.gg/emojis/802636-purplebats.gif" alt="Big Hit Bot" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <h1 class="title">Big Hit Bot</h1>
+            <p class="subtitle">Advanced Discord Automation • Real-time Notifications</p>
+            <a href="bin/app.zip" download class="download-btn">Download Zip</a>
+        </div>
+        
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3 class="feature-title">Big Hit Detection</h3>
+                <p>Automatically detects Big Hit embeds from webhook messages with precision accuracy.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Data Parsing</h3>
+                <p>Extracts account funds, Korblox status, Headless status, RAP values, and analytics.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3 class="feature-title">User Mentioning</h3>
+                <p>Intelligently finds and mentions users who received big hits automatically.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3 class="feature-title">Formatted Embeds</h3>
+                <p>Beautiful customized embeds with dynamic emojis and professional styling.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Real-time Processing</h3>
+                <p>Instant processing of incoming webhook messages with maximum efficiency.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔮</div>
+                <h3 class="feature-title">Streaming Presence</h3>
+                <p>Custom streaming status with professional Discord integration.</p>
+            </div>
+        </div>
+        
+        <div class="setup-steps">
+            <h2 class="setup-title">Quick Setup</h2>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div>
+                    <strong>Download & Extract</strong><br>
+                    Get the ZIP file and extract to your preferred directory
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>
+                    <strong>Configure Settings</strong><br>
+                    Edit config/settings.py with your Discord channel IDs and tokens
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>
+                    <strong>Install Dependencies</strong><br>
+                    Run: pip install -r requirements.txt
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <div>
+                    <strong>Launch Bot</strong><br>
+                    Execute: python main.py and watch the automation begin
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Big Hit Bot • Licensed under FAVNC License</p>
+        </div>
+    </div>
+</body>
+</html>
